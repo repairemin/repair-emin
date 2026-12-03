@@ -11,6 +11,7 @@
   <style>
     :root {
       --bg-image: url('background.png');
+      --sw: min(100vw, 132vh);   /* bề rộng khung chính, giữ tỉ lệ ảnh */
       --cursor: url('normal_cursor.cur'), auto;        /* con trỏ thường */
       --cursor-link: url('link_select.cur'), pointer;  /* con trỏ khi rê lên nút / bấm */
       --title: #c8ecd2;
@@ -35,25 +36,34 @@
       position: relative;
     }
 
-    /* Viền hai bên khi màn hình rộng hơn 4:3: cùng ảnh nền, làm mờ + tối */
-    body::before {
-      content: "";
+    /* Nền tràn ngang: ảnh gốc ở giữa, hai bên là bản lật gương nối tiếp */
+    .backdrop {
       position: fixed;
-      inset: -30px;
-      background: var(--bg-image) center / cover no-repeat;
-      filter: blur(18px) brightness(0.45);
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
       z-index: 0;
     }
+    .tile {
+      flex: none;
+      width: var(--sw);
+      aspect-ratio: 792 / 600;
+      background: var(--bg-image) center / 100% 100% no-repeat;
+    }
+    .tile.l, .tile.r { transform: scaleX(-1); }
+    /* chỉ giữ phần ảnh lật gương không dính nút in sẵn, rồi mờ dần ra tối */
+    .tile.l { -webkit-mask-image: linear-gradient(to right, #000 0, #000 18%, transparent 26%); mask-image: linear-gradient(to right, #000 0, #000 18%, transparent 26%); }
+    .tile.r { -webkit-mask-image: linear-gradient(to left, #000 0, #000 18%, transparent 26%); mask-image: linear-gradient(to left, #000 0, #000 18%, transparent 26%); }
 
-    /* Sân khấu 4:3 đúng tỉ lệ ảnh nền 800x600, mọi thứ định vị theo % của nó */
+    /* Sân khấu giữ đúng tỉ lệ ảnh 792x600, nút định vị theo % của nó */
     .stage {
       position: relative;
       z-index: 1;
-      aspect-ratio: 4 / 3;
-      width: min(100vw, 133.333vh);
+      aspect-ratio: 792 / 600;
+      width: var(--sw);
       container-type: size;
-      background: var(--bg-image) center / 100% 100% no-repeat, #1a0a04;
-      box-shadow: 0 0 60px rgba(0, 0, 0, 0.8);
     }
 
     h1 {
@@ -104,8 +114,8 @@
 
     .stage .menu-btn {
       position: absolute;
-      left: 26.5%;
-      width: 47%;
+      left: 26.4%;
+      width: 47.1%;
       height: 8.6%;
       font-size: 2.1cqw;
     }
@@ -147,6 +157,10 @@
   </style>
 </head>
 <body>
+  <div class="backdrop" aria-hidden="true">
+    <div class="tile l"></div><div class="tile"></div><div class="tile r"></div>
+  </div>
+
   <main class="stage">
     <h1>Menu Dịch Vụ</h1>
     <a class="close-x" href="#" aria-label="Đóng" onclick="return false">X</a>

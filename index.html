@@ -185,13 +185,13 @@
     const close = () => overlay.classList.remove('open');
     document.getElementById('d-close').addEventListener('click', close);
     document.querySelector('.close-x').addEventListener('click', () => {
-      dTitle.textContent = 'Thông Báo';
+      dTitle.textContent = 'NOTIFICATION';
       dText.textContent = 'Chiến đi ,thợ cái rì lào :v';
       overlay.classList.add('open');
       document.getElementById('d-close').focus();
     });
     document.getElementById('cancel').addEventListener('click', () => {
-      dTitle.textContent = 'Thông Báo';
+      dTitle.textContent = 'NOTIFICATION';
       dText.textContent = 'Có mạng chưa người anh em thiện lành??';
       overlay.classList.add('open');
       document.getElementById('d-close').focus();
